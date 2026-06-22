@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ciao Mondo - Statistiche Visite</title>
+</head>
+<body>
+    <h1>Applicazione Spring MVC - Conteggio Invocazioni</h1>
+    
+    <hr/>
+    
+    <div>
+        <h3>Riepilogo Contatori:</h3>
+        
+        <p>Invocazioni da <strong>questo browser</strong> (senza chiuderlo): 
+           <span th:text="${visiteBrowser}">0</span>
+        </p>
+        
+        <p>Invocazioni totali dall'<strong>avvio della WebApp</strong>: 
+           <span th:text="${visiteTotaliWebapp}">0</span>
+        </p>
+    </div>
+
+    <hr/>
+    
+    <p>
+        <a th:href="@{/ciao}">Aggiorna la pagina (Link Relativo)</a>
+    </p>
+    
+    <p>
+        <a th:href="@{/}">Torna alla Home</a>
+    </p>
+</body>
+</html>
