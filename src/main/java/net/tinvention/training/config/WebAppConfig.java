@@ -6,7 +6,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.DefaultServletHandlerConfigurer;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
-import org.springframework.web.servlet.view.InternalResourceViewResolver;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 import org.thymeleaf.spring6.view.ThymeleafViewResolver;
 import org.thymeleaf.templateresolver.ITemplateResolver;
@@ -20,9 +19,9 @@ import net.tinvention.training.controller.AbstractController;
 @Configuration
 @EnableWebMvc
 @ComponentScan(basePackageClasses = { AbstractController.class })
-public class WebAppConfig implements WebMvcConfigurer { // <-- [MODIFICATO]: Implementa WebMvcConfigurer
+public class WebAppConfig implements WebMvcConfigurer { 
 
-    // <-- [AGGIUNTO]: Dice a Spring di far gestire le pagine statiche direttamente a Tomcat
+    // dice a Spring di far gestire le pagine statiche direttamente a Tomcat
     @Override
     public void configureDefaultServletHandling(DefaultServletHandlerConfigurer configurer) {
         configurer.enable();

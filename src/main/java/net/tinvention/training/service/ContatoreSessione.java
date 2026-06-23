@@ -9,6 +9,8 @@ public class ContatoreSessione extends AbstractService {
 
     private int conteggio = 0;
 
+    
+    
     public synchronized int incrementaEGet() {
         conteggio++;
         logger.debug("Contatore sessione incrementato: " + conteggio);

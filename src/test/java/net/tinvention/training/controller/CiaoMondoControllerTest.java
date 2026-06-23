@@ -21,7 +21,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import net.tinvention.training.service.ContatoreGlobaleService;
 import net.tinvention.training.service.ContatoreSessione;
 
-@ExtendWith(MockitoExtension.class) // Hook leggero per JUnit 5, NON carica l'intero ApplicationContext!
+@ExtendWith(MockitoExtension.class) 
 public class CiaoMondoControllerTest {
 
     private MockMvc mockMvc;
@@ -37,49 +37,48 @@ public class CiaoMondoControllerTest {
 
     @BeforeEach
     public void setup() {
-        // Inizializza MockMvc in modalità Standalone focalizzandosi unicamente sul controller
-        // Senza caricare la parte pesante di configurazione MVC
+  //  carichiamo in Mock MVC solo il controller e non tutta la configurazione MVC
         this.mockMvc = MockMvcBuilders.standaloneSetup(ciaoMondoController).build();
     }
 
     @Test
     public void testCiaoMondoMetodoEContatori() throws Exception {
-        // 1. Configuri i parametri e i comportamenti dei servizi
+
         when(contatoreSessione.incrementaEGet()).thenReturn(1);
         when(contatoreGlobaleService.incrementaEGet()).thenReturn(5);
 
-        // 2. Esegui il test sul metodo del controller
         mockMvc.perform(get("/ciao"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("ciaoMondo"))
                 .andExpect(model().attribute("visiteBrowser", 1))
                 .andExpect(model().attribute("visiteTotaliWebapp", 5));
                 
-        // Verifica che i metodi dei servizi siano stati effettivamente invocati
+        // verifica che i metodi dei servizi siano stati davvero invocati
         verify(contatoreSessione).incrementaEGet();
         verify(contatoreGlobaleService).incrementaEGet();
     }
 
     @Test
     public void testGestisciOraSerale_DeveFareForwardABuonasera() throws Exception {
-        // Testiamo il comportamento con un parametro "serale" (es. ore 20)
+
         mockMvc.perform(post("/ciao")
-                .param("ora", "20")) // Passiamo il parametro della form
-                .andExpect(status().isOk()) // Il forward interno restituisce comunque 200 OK
-                .andExpect(view().name("forward:/buonasera")); // Verifica che ritorni il FORWARD
+                .param("ora", "20")) // passiamo il parametro della form
+                .andExpect(status().isOk()) 
+                .andExpect(view().name("forward:/buonasera")); // verifica che ritorni un forward
                 
-        // In questo flusso della POST, i contatori non vengono toccati
+        
+        // in questa parte del programma i contatori non devono essere toccati
         verifyNoInteractions(contatoreSessione);
         verifyNoInteractions(contatoreGlobaleService);
     }
 
     @Test
     public void testGestisciOraDiurna_DeveFareRedirectACiao() throws Exception {
-        // Testiamo il comportamento con un parametro "diurno" (es. ore 10)
+        
         mockMvc.perform(post("/ciao")
                 .param("ora", "10"))
-                .andExpect(status().is3xxRedirection()) // Il redirect deve restituire uno status 3xx
-                .andExpect(view().name("redirect:/ciao")); // Verifica che l'utente venga reindirizzato alla GET
+                .andExpect(status().is3xxRedirection()) 
+                .andExpect(view().name("redirect:/ciao")); 
                 
         verifyNoInteractions(contatoreSessione);
         verifyNoInteractions(contatoreGlobaleService);
